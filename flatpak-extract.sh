@@ -4,7 +4,6 @@
 
 set -e
 
-TMPDIR=${TMPDIR:-/tmp}
 unset _target _tmpdir _outdir
 
 _echo() {
@@ -47,7 +46,7 @@ _sanity_check() {
 	esac
 
 	case "$_tmpdir" in
-		'') _tmpdir=$TMPDIR/.flatpak-extract-${_target##*/};;
+		'') _tmpdir=${TMPDIR:-/tmp}/.flatpak-extract-$$-${_target##*/};;
 		/*) :;;
 		*)  _tmpdir=$PWD/$_tmpdir;;
 	esac
