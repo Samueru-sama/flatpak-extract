@@ -76,9 +76,7 @@ _list_files() (
 	_echo "Files extracted:"
 	# upstream lists files relative to parent of output dir
 	cd "$_outdir"/../
-	find "./${_outdir##*/}" | while IFS="" read -r f; do
-		echo "$f"
-	done
+	find ./"${_outdir##*/}"
 	_echo "All done! flatpak extracted to: '$_outdir'"
 )
 
